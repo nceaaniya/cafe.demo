@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+    }
+    .slideshow {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+    .slideshow img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    .slideshow img.active {
+      opacity: 1;
+      
+    }
+
+   .header {
+  position: absolute;      
+  top: 20%;                
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: white;
+  z-index: 10; 
+  padding: 20px 100px;
+  background: rgba(0,0,0,0.4);  /* semi-transparent black background */
+  border-radius: 12px;          /* rounded edges */
+}
+
+  .header h2 {
+    font-size: 1.8rem;
+    margin: 0;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #a15b0a;
+    font-family: "Poppins", sans-serif;
+  }
+
+.header h1 {
+  margin: 15px 0 0 0;
+  font-size: 3.8rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-family: "Playfair Display", serif;
+  color: white;
+  text-shadow: 0 0 10px black, 2px 2px 15px rgba(0,0,0,0.8);
+}
+  
+   
+  </style>
+</head>
+<body>
+  <div class="slideshow">
+    <img src="cafe1.jpg" class="active" alt="Cafe 1" >   
+    <img src="cafe.jpg" alt="Cafe 2">
+    <img src="cafe3.jpg" alt="Cafe 3">
+  
+    <div class="header">
+      <h2>Welcome to</h2>
+      <h1>ZERO THREE – THE THIRD PLACE</h1>
+    </div>
+  </div>
+
+
+  <script>
+    let current = 0;
+    const slides = document.querySelectorAll(".slideshow img");
+    const total = slides.length;
+
+    setInterval(() => {
+      slides[current].classList.remove("active");
+      current = (current + 1) % total;
+      slides[current].classList.add("active");
+    }, 5000);
+  </script>
+</body>
+</html>
